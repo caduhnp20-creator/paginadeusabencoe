@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1080px">
+<title>Stories — Léo Finanças</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: #222; display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; }
+
+  .story {
+    width: 405px; height: 720px;
+    background: #0A0A0A;
+    border-radius: 16px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 48px 36px;
+    position: relative; overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  /* Gold dot grid background */
+  .story::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, #ffe17c22 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+
+  .tag {
+    background: #ffe17c;
+    color: #000;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 5px 14px;
+    border-radius: 100px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    position: relative; z-index: 1;
+  }
+
+  .icon {
+    font-size: 72px;
+    margin-bottom: 28px;
+    position: relative; z-index: 1;
+    filter: drop-shadow(0 0 20px #ffe17c66);
+  }
+
+  h1 {
+    font-size: 38px; font-weight: 900;
+    color: #fff;
+    text-align: center;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    position: relative; z-index: 1;
+  }
+
+  h1 span { color: #ffe17c; }
+
+  p {
+    font-size: 15px; color: #b7c6c2;
+    text-align: center; line-height: 1.65;
+    max-width: 300px;
+    position: relative; z-index: 1;
+    margin-top: 8px;
+  }
+
+  .divider {
+    width: 60px; height: 3px;
+    background: #ffe17c;
+    border-radius: 2px;
+    margin: 24px auto;
+    position: relative; z-index: 1;
+  }
+
+  /* Cards for problem/solution */
+  .cards-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; width: 100%;
+    position: relative; z-index: 1;
+    margin: 20px 0;
+  }
+
+  .card-bad {
+    background: #1a1a1a;
+    border: 1.5px dashed #444;
+    border-radius: 12px; padding: 16px 12px;
+  }
+
+  .card-good {
+    background: #ffe17c;
+    border: 1.5px solid #000;
+    border-radius: 12px; padding: 16px 12px;
+    box-shadow: 4px 4px 0 #000;
+  }
+
+  .card-title {
+    font-size: 12px; font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .card-bad .card-title { color: #888; }
+  .card-good .card-title { color: #000; }
+
+  .card-item {
+    font-size: 11px; display: flex;
+    align-items: flex-start; gap: 6px;
+    margin-bottom: 7px; line-height: 1.4;
+  }
+
+  .card-bad .card-item { color: #999; }
+  .card-good .card-item { color: #000; }
+
+  .card-item .dot { flex-shrink: 0; font-size: 12px; margin-top: 1px; }
+
+  /* Steps */
+  .step-num {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: #ffe17c;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; font-weight: 900; color: #000;
+    margin-bottom: 20px;
+    position: relative; z-index: 1;
+    box-shadow: 4px 4px 0 #000;
+  }
+
+  .step-dots {
+    display: flex; gap: 8px;
+    position: absolute; bottom: 36px;
+    left: 50%; transform: translateX(-50%);
+    z-index: 1;
+  }
+  .dot-ind {
+    width: 8px; height: 8px;
+    border-radius: 50%; background: #333;
+  }
+  .dot-ind.active { background: #ffe17c; width: 24px; border-radius: 4px; }
+
+  /* Stats */
+  .stats-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; width: 100%;
+    position: relative; z-index: 1;
+  }
+
+  .stat-box {
+    background: #1a1a1a;
+    border: 1.5px solid #ffe17c;
+    border-radius: 12px; padding: 18px 12px;
+    text-align: center;
+    box-shadow: 3px 3px 0 #ffe17c;
+  }
+
+  .stat-val {
+    font-size: 26px; font-weight: 900;
+    color: #ffe17c; display: block;
+  }
+
+  .stat-lbl {
+    font-size: 10px; color: #888;
+    margin-top: 4px; line-height: 1.3;
+  }
+
+  /* Tips */
+  .tip-box {
+    background: #1a1a1a;
+    border-left: 4px solid #ffe17c;
+    border-radius: 0 12px 12px 0;
+    padding: 18px 20px;
+    width: 100%;
+    position: relative; z-index: 1;
+    margin: 8px 0;
+  }
+
+  .tip-num {
+    font-size: 10px; font-weight: 800;
+    color: #ffe17c; letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+
+  .tip-title { font-size: 16px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+  .tip-desc { font-size: 12px; color: #888; line-height: 1.5; }
+
+  /* CTA */
+  .price-box {
+    background: #ffe17c;
+    border: 2px solid #000;
+    border-radius: 16px;
+    padding: 24px 32px;
+    text-align: center;
+    box-shadow: 6px 6px 0 #000;
+    position: relative; z-index: 1;
+    margin: 20px 0;
+    width: 100%;
+  }
+
+  .price-old {
+    font-size: 13px; color: #666;
+    text-decoration: line-through;
+    margin-bottom: 4px;
+  }
+
+  .price-main {
+    font-size: 48px; font-weight: 900;
+    color: #000; line-height: 1;
+  }
+
+  .price-sub { font-size: 13px; color: #333; margin-top: 4px; }
+
+  .cta-btn {
+    background: #000; color: #ffe17c;
+    font-size: 14px; font-weight: 800;
+    padding: 14px 28px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-top: 16px;
+    position: relative; z-index: 1;
+    letter-spacing: 0.5px;
+  }
+
+  /* Testimonial */
+  .testimonial {
+    background: #1a1a1a;
+    border: 1.5px solid #333;
+    border-radius: 16px;
+    padding: 24px;
+    position: relative; z-index: 1;
+    width: 100%;
+  }
+
+  .stars { color: #ffe17c; font-size: 18px; margin-bottom: 12px; }
+  .quote { font-size: 14px; color: #ccc; line-height: 1.6; font-style: italic; margin-bottom: 16px; }
+  .author-row { display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 36px; height: 36px; background: #ffe17c; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; color: #000; }
+  .author-name { font-size: 13px; font-weight: 700; color: #fff; }
+  .author-role { font-size: 11px; color: #666; }
+
+  .branding {
+    position: absolute; bottom: 20px; right: 20px;
+    font-size: 11px; font-weight: 700;
+    color: #ffe17c44;
+    z-index: 1;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== DESTAQUE: QUEM É O LÉO ===== -->
+
+<!-- Story 1: Apresentação -->
+<div class="story">
+  <div class="tag">Léo Finanças</div>
+  <div class="icon">🦁</div>
+  <h1>Conheça o<br><span>Léo Finanças</span></h1>
+  <div class="divider"></div>
+  <p>Seu agente financeiro pessoal que analisa, organiza e cuida do seu dinheiro — 24h por dia.</p>
+  <div class="branding">@leofinancas10</div>
+</div>
+
+<!-- Story 2: Problema vs Solução -->
+<div class="story">
+  <div class="tag">Antes e Depois</div>
+  <h1 style="font-size:28px; margin-bottom: 20px;">A diferença que o<br><span>Léo</span> faz</h1>
+  <div class="cards-row">
+    <div class="card-bad">
+      <div class="card-title">❌ Sem o Léo</div>
+      <div class="card-item"><span class="dot">✕</span> Planilhas complexas</div>
+      <div class="card-item"><span class="dot">✕</span> Gastos invisíveis</div>
+      <div class="card-item"><span class="dot">✕</span> Sem estratégia</div>
+      <div class="card-item"><span class="dot">✕</span> Decisões no achismo</div>
+    </div>
+    <div class="card-good">
+      <div class="card-title">✅ Com o Léo</div>
+      <div class="card-item"><span class="dot">✓</span> Tudo automático</div>
+      <div class="card-item"><span class="dot">✓</span> Tudo rastreado</div>
+      <div class="card-item"><span class="dot">✓</span> Estratégia clara</div>
+      <div class="card-item"><span class="dot">✓</span> Dados reais</div>
+    </div>
+  </div>
+  <p style="margin-top:4px">Sem planilha. Sem complicação.</p>
+  <div class="branding">@leofinancas10</div>
+</div>
+
+<!-- ===== DESTAQUE: COMO FUNCIONA ===== -->
+
+<!-- Story 3: Passo 1 -->
+<div class="story">
+  <div class="tag">Como Funciona</div>
+  <div class="step-num">1</div>
+  <h1><span>Tire uma foto</span></h1>
+  <div class="divider"></div>
+  <p>Do seu recibo, extrato ou nota fiscal. Qualquer compra que você fizer.</p>
+  <div class="step-dots">
+    <div class="dot-ind active"></div>
+    <div class="dot-ind"></div>
+    <div class="dot-ind"></div>
+  </div>
+  <div class="branding">@leofinancas10</div>
+</div>
+
+<!-- Story 4: Passo 2 -->
+<div class="story">
+  <div class="tag">Como Funciona</div>
+  <div class="step-num">2</div>
+  <h1>O Léo <span>analisa</span></h1>
+  <div class="divider"></div>
+  <p>Categoriza automaticamente, identifica padrões e mostra onde você pode economizar.</p>
+  <div class="step-dots">
+    <div class="dot-ind"></div>
+    <div class="dot-ind active"></div>
+    <div class="dot-ind"></div>
+  </div>
+  <div class="branding">@leofinancas10</div>
+</div>
+
+<!-- Story 5: Passo 3 -->
+<div class="story">
+  <div class="tag">Como Funciona</div>
+  <div class="step-num">3</div>
+  <h1>Você <span>prospera</span></h1>
+  <div class="divider"></div>
+  <p>Receba insights personalizados e veja seu dinheiro crescer todo mês.</p>
+  <div class="step-dots">
+    <div class="dot-ind"></div>
+    <div class="dot-ind"></div>
+    <div class="dot-ind active"></div>
+  </div>
+  <div class="branding">@leofinancas10</div>
+</div>
+
+<!-- ===== DESTAQUE: RESULTADOS ===== -->
+
+<!-- Story 6: Números -->
+<div class="story">
+  <div class="tag">Resultados</div>
+  <h1 style="margin-bottom:24px">Números que <span>falam</span></h1>
+  <div class="stats-grid">
+    <div class="stat-box">
+      <span class="stat-val">+12k</span>
+      <div class="stat-lbl">usuários ativos</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-val">98%</span>
+      <div class="stat-lbl">satisfação</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-val">R$85M</span>
+      <div class="stat-lbl">gerenciados</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-val">4.9★</span>
+      <div class="stat-lbl">nota média</div>
+    </div>
+  </div>
+  <div class="branding">@leofinancas10</div>
+</div>
+
+<!-- Story 7: Depoimento -->
+<div class="story">
+  <div class="tag">Depoimentos</div>
+  <div class="testimonial">
+    <div class="stars">★★★★★</div>
+    <div class="quote">"Economizei R$ 3.200 no primeiro mês. O Léo identificou gastos que eu nem sabia que tinha."</div>
+    <div class="author-row">
+      <div class="avatar">MS</div>
+      <div>
+        <div class="author-name">Marina Silva</div>
+        <div class="author-role">Designer · São Paulo</div>
+      </div>
+    </div>
+  </div>
+  <div class="branding">@leofinancas10</div>
+</div>
+
+<!-- ===== DESTAQUE: DICAS ===== -->
+
+<!-- Story 8: Dica 1 -->
+<div class="story">
+  <div class="tag">💡 Dica Financeira</div>
+  <div class="icon" style="font-size:56px; margin-bottom: 16px;">💡</div>
+  <h1 style="font-size:26px; margin-bottom: 20px;">Regra dos <span>50-30-20</span></h1>
+  <div class="tip-box">
+    <div class="tip-num">50%</div>
+    <div class="tip-title">Necessidades</div>
+    <div class="tip-desc">Aluguel, alimentação, contas fixas</div>
+  </div>
+  <div class="tip-box">
+    <div class="tip-num">30%</div>
+    <div class="tip-title">Desejos</div>
+    <div class="tip-desc">Lazer, restaurantes, assinaturas</div>
+  </div>
+  <div class="tip-box">
+    <div class="tip-num">20%</div>
+    <div class="tip-title">Investimentos</div>
+    <div class="tip-desc">Poupança, CDB, ações</div>
+  </div>
+  <div class="branding">@leofinancas10</div>
+</div>
+
+<!-- Story 9: Dica 2 -->
+<div class="story">
+  <div class="tag">💡 Dica Financeira</div>
+  <h1 style="font-size:28px; margin-bottom:20px">Gastos <span>invisíveis</span> que destroem seu bolso</h1>
+  <div class="tip-box" style="margin: 6px 0">
+    <div class="tip-title">📱 Assinaturas esquecidas</div>
+    <div class="tip-desc">Streaming, apps, revistas — some-os!</div>
+  </div>
+  <div class="tip-box" style="margin: 6px 0">
+    <div class="tip-title">☕ Café e delivery todo dia</div>
+    <div class="tip-desc">R$ 15/dia = R$ 450/mês perdidos</div>
+  </div>
+  <div class="tip-box" style="margin: 6px 0">
+    <div class="tip-title">💳 Parcelamentos acumulados</div>
+    <div class="tip-desc">Juros silenciosos corroendo sua renda</div>
+  </div>
+  <p style="margin-top:12px; font-size:13px">O Léo identifica tudo isso automaticamente 🦁</p>
+  <div class="branding">@leofinancas10</div>
+</div>
+
+<!-- ===== DESTAQUE: GARANTA JÁ ===== -->
+
+<!-- Story 10: CTA -->
+<div class="story">
+  <div class="tag">🔥 Oferta Especial</div>
+  <h1 style="font-size:30px; margin-bottom:4px">Acesso <span>Vitalício</span></h1>
+  <p style="margin-bottom:16px">Uma vez só. Pra sempre.</p>
+  <div class="price-box">
+    <div class="price-old">De R$ 197,00</div>
+    <div class="price-main">R$ 47</div>
+    <div class="price-sub">ou 11x de R$4,27</div>
+  </div>
+  <div class="cta-btn">👉 Link na bio</div>
+  <p style="margin-top:16px; font-size:12px">🛡️ 7 dias de garantia total</p>
+  <div class="branding">@leofinancas10</div>
+</div>
+
+</body>
+</html>
