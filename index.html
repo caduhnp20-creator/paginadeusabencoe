@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Léo Finanças — Seu Agente Financeiro Inteligente</title>
+  <meta name="description" content="Léo Finanças é o agente financeiro que analisa, organiza e otimiza suas finanças automaticamente. Controle total do seu dinheiro.">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="logo">
+        <img src="leo-mascot.png" alt="Léo Finanças" class="logo-img">
+        <span>Léo <span style="color:var(--gold)">Finanças</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Recursos</a>
+        <a href="#how-it-works">Como Funciona</a>
+        <a href="#testimonials">Depoimentos</a>
+        <a href="#cta" class="btn btn-primary nav-cta">Garantir por R$ 47</a>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features">Recursos</a>
+    <a href="#how-it-works">Como Funciona</a>
+    <a href="#testimonials">Depoimentos</a>
+    <a href="#cta" class="btn btn-primary">Garantir por R$ 47</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero dot-pattern-gold" id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          NOVO: Agente Financeiro 2.0
+        </div>
+        <h1>
+          Controle <span class="text-gold">Total</span> das suas Finanças com <span class="text-stroke">Tecnologia Inteligente</span>
+        </h1>
+        <p class="hero-subtitle">
+          Léo Finanças é seu agente financeiro pessoal que analisa gastos, otimiza investimentos e cuida do seu dinheiro 24 horas por dia. Sem planilhas. Sem complicação.
+        </p>
+        <div class="hero-ctas">
+          <a href="#cta" class="btn btn-primary">🚀 Garantir por R$ 47 — Vitalício</a>
+        </div>
+      </div>
+
+      <!-- APP MOCKUP DASHBOARD -->
+      <div class="browser-mockup">
+        <div class="browser-bar">
+          <span class="browser-dot red"></span>
+          <span class="browser-dot yellow"></span>
+          <span class="browser-dot green"></span>
+          <span class="browser-bar-text">app.leofinancas.com.br</span>
+        </div>
+        <div class="dashboard-v2">
+          <div class="dv2-balance">
+            <div class="dv2-bal-left">
+              <span class="dv2-lbl">SALDO TOTAL</span>
+              <span class="dv2-sublbl">Seu saldo disponível</span>
+              <span class="dv2-amount">R$ 3.250,75</span>
+              <span class="dv2-pct">↑ 12,5% <small>em relação ao mês anterior</small></span>
+            </div>
+            <div class="dv2-bal-icon">💰</div>
+          </div>
+          <div class="dv2-mid-row">
+            <div class="dv2-meta">
+              <span class="dv2-lbl">META DE ECONOMIA</span>
+              <span class="dv2-sublbl">Meta mensal: R$ 1.000,00</span>
+              <div class="dv2-donut-wrap">
+                <svg class="dv2-donut" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#272727" stroke-width="7"/><circle cx="50" cy="50" r="38" fill="none" stroke="#ffe17c" stroke-width="7" stroke-dasharray="162 239" stroke-dashoffset="-60" stroke-linecap="round"/></svg>
+                <div class="dv2-donut-txt"><span class="dv2-donut-pct">68%</span><span class="dv2-donut-sub">da meta</span></div>
+              </div>
+              <div class="dv2-meta-val">Economizado: <strong>R$ 680,00</strong></div>
+            </div>
+            <div class="dv2-chart">
+              <span class="dv2-lbl">EVOLUÇÃO PATRIMONIAL</span>
+              <span class="dv2-sublbl">Acompanhe sua evolução</span>
+              <div class="dv2-chart-wrap">
+                <div class="dv2-y-axis"><span>R$ 4k</span><span>R$ 3k</span><span>R$ 2k</span><span>R$ 1k</span></div>
+                <div class="dv2-chart-svg">
+                  <svg viewBox="0 0 200 90" preserveAspectRatio="none"><path d="M0,80 L40,68 L80,55 L120,42 L160,25 L200,12" stroke="#ffe17c" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,80 L40,68 L80,55 L120,42 L160,25 L200,12 L200,90 L0,90 Z" fill="#ffe17c" opacity="0.08"/><circle cx="200" cy="12" r="3.5" fill="#ffe17c"/></svg>
+                  <div class="dv2-tooltip">28/04<br><strong>R$ 3.250</strong></div>
+                </div>
+              </div>
+              <div class="dv2-x-axis"><span>01/04</span><span>08/04</span><span>15/04</span><span>22/04</span><span>28/04</span></div>
+            </div>
+          </div>
+          <div class="dv2-txns">
+            <div class="dv2-txns-head"><span class="dv2-lbl">ÚLTIMAS TRANSAÇÕES</span><span class="dv2-link">Ver todas →</span></div>
+            <table class="dv2-table">
+              <thead><tr><th>DATA</th><th>DESCRIÇÃO</th><th>CATEGORIA</th><th>VALOR</th></tr></thead>
+              <tbody>
+                <tr><td class="dv2-td-date">28/04<small>Hoje</small></td><td>🛒 Mercado Extra</td><td><span class="dv2-cat c-green">Supermercado</span></td><td class="dv2-neg">-R$ 45,00</td></tr>
+                <tr><td class="dv2-td-date">27/04<small>Ontem</small></td><td>🚗 Uber</td><td><span class="dv2-cat c-blue">Transporte</span></td><td class="dv2-neg">-R$ 28,50</td></tr>
+                <tr><td class="dv2-td-date">26/04<small>Sábado</small></td><td>🍔 iFood</td><td><span class="dv2-cat c-orange">Alimentação</span></td><td class="dv2-neg">-R$ 32,90</td></tr>
+                <tr><td class="dv2-td-date">25/04<small>Sexta</small></td><td>💼 Freelance</td><td><span class="dv2-cat c-gold">Renda</span></td><td class="dv2-pos">+R$ 1.200</td></tr>
+                <tr><td class="dv2-td-date">24/04<small>Quinta</small></td><td>💡 Conta de Luz</td><td><span class="dv2-cat c-purple">Moradia</span></td><td class="dv2-neg">-R$ 120,00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ===== PROBLEM VS SOLUTION ===== -->
+  <section class="problem-solution" id="problem-solution">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Por que o Léo?</span>
+        <h2>A diferença que o <span class="text-gold">Léo</span> faz nas suas finanças</h2>
+      </div>
+      <div class="ps-grid">
+        <div class="ps-card problem reveal reveal-delay-1">
+          <h3>❌ Sem o Léo</h3>
+          <ul class="ps-list">
+            <li><span class="icon">✕</span> Horas perdidas organizando planilhas complexas</li>
+            <li><span class="icon">✕</span> Gastos invisíveis corroendo seu orçamento</li>
+            <li><span class="icon">✕</span> Investimentos sem estratégia definida</li>
+            <li><span class="icon">✕</span> Zero visão clara do seu futuro financeiro</li>
+            <li><span class="icon">✕</span> Decisões baseadas em achismo</li>
+          </ul>
+        </div>
+        <div class="ps-card solution reveal reveal-delay-2">
+          <h3>✨ Com o Léo</h3>
+          <ul class="ps-list">
+            <li><span class="icon">✓</span> Tudo automatizado e organizado em segundos</li>
+            <li><span class="icon">✓</span> Cada centavo rastreado e categorizado automaticamente</li>
+            <li><span class="icon">✓</span> Investimentos otimizados com estratégia inteligente</li>
+            <li><span class="icon">✓</span> Projeções claras e metas financeiras alcançáveis</li>
+            <li><span class="icon">✓</span> Decisões baseadas em dados reais e análises</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features dot-pattern-gold" id="features">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Recursos Poderosos</span>
+        <h2>Tudo que você precisa em <span class="text-gold">um só lugar</span></h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon">📊</div>
+          <h3>Análise Inteligente</h3>
+          <p>Categoriza e analisa cada transação automaticamente, identificando padrões e oportunidades de economia.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon">📈</div>
+          <h3>Investimentos Smart</h3>
+          <p>Sugestões personalizadas de investimento com base no seu perfil, objetivos e tolerância a risco.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon">📋</div>
+          <h3>Relatórios Premium</h3>
+          <p>Dashboards profissionais e relatórios detalhados que mostram exatamente onde está cada real.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon">🎯</div>
+          <h3>Metas Financeiras</h3>
+          <p>Defina seus objetivos financeiros e acompanhe o progresso com previsões inteligentes de alcance.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="feature-icon">💬</div>
+          <h3>Consultoria 24/7</h3>
+          <p>Tire dúvidas financeiras a qualquer hora. O Léo responde com análises personalizadas em tempo real.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Simples e Rápido</span>
+        <h2>Como o <span class="text-gold">Léo</span> funciona</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal reveal-delay-1">
+          <div class="step-circle">1</div>
+          <h3>Registre</h3>
+          <p>Escreva frases dos seus gastos ou envie fotos de recibos e notas fiscais. Simples assim.</p>
+        </div>
+        <div class="step reveal reveal-delay-2">
+          <div class="step-circle">2</div>
+          <h3>Analise</h3>
+          <p>O Léo processa seus dados financeiros com tecnologia avançada e cria seu perfil completo.</p>
+        </div>
+        <div class="step reveal reveal-delay-3">
+          <div class="step-circle">3</div>
+          <h3>Prospere</h3>
+          <p>Receba insights personalizados e veja seus resultados financeiros crescerem dia a dia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== USE CASES ===== -->
+  <section class="use-cases" id="use-cases">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Para Todos</span>
+        <h2>Feito para o <span class="text-gold">seu perfil</span></h2>
+      </div>
+      <div class="cases-grid">
+        <div class="case-card reveal reveal-delay-1">
+          <span class="case-badge">Freelancers</span>
+          <h3>Receita variável sob controle</h3>
+          <p>Gerencie receitas irregulares, separe impostos automaticamente e planeje meses de baixa.</p>
+          <ul>
+            <li>Separação automática de impostos</li>
+            <li>Fluxo de caixa inteligente</li>
+            <li>Previsão de receita</li>
+          </ul>
+        </div>
+        <div class="case-card reveal reveal-delay-2">
+          <span class="case-badge">Famílias</span>
+          <h3>Orçamento doméstico inteligente</h3>
+          <p>Controle gastos da família, planeje férias e garanta a educação dos filhos com metas claras.</p>
+          <ul>
+            <li>Orçamento compartilhado</li>
+            <li>Metas em família</li>
+            <li>Controle de assinaturas</li>
+          </ul>
+        </div>
+        <div class="case-card reveal reveal-delay-3">
+          <span class="case-badge">Investidores</span>
+          <h3>Portfólio otimizado pelo Léo</h3>
+          <p>Diversifique com inteligência, acompanhe rentabilidade e receba alertas de oportunidades.</p>
+          <ul>
+            <li>Análise de diversificação</li>
+            <li>Rebalanceamento automático</li>
+            <li>Alertas de mercado</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials dot-pattern" id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Depoimentos</span>
+        <h2>O que nossos usuários dizem</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Economizei R$ 3.200 no primeiro mês de uso. O Léo identificou gastos que eu nem sabia que tinha. Mudou completamente minha relação com dinheiro."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">MS</div>
+            <div class="testimonial-info">
+              <div class="name">Marina Silva</div>
+              <div class="role">Designer, São Paulo</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Finalmente entendi para onde meu dinheiro ia. As análises são incrivelmente detalhadas e os alertas me salvaram de vários gastos desnecessários."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">CM</div>
+            <div class="testimonial-info">
+              <div class="name">Carlos Mendes</div>
+              <div class="role">Engenheiro, Curitiba</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-3">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Meus investimentos renderam 40% a mais depois que comecei a seguir as recomendações do Léo. É como ter um consultor financeiro particular."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AB</div>
+            <div class="testimonial-info">
+              <div class="name">Ana Beatriz</div>
+              <div class="role">Médica, Rio de Janeiro</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OFFER SECTION ===== -->
+  <section class="offer-section" id="cta">
+    <div class="container">
+      <div class="offer-header reveal">
+        <span class="section-tag">Oferta Especial</span>
+        <h2>Transforme suas <span class="text-gold">Finanças</span> de uma vez por todas</h2>
+        <p class="offer-desc">Isso é mais que uma ferramenta — é o parceiro financeiro que você sempre quis ter. E o melhor: por um preço que cabe no seu bolso.</p>
+      </div>
+      <div class="offer-card reveal">
+        <div class="offer-card-badge">🔥 ACESSO VITALÍCIO</div>
+        <div class="offer-pricing">
+          <div class="offer-installments">
+            <span class="offer-12x">11x</span>
+            <span class="offer-value">R$4,27</span>
+          </div>
+          <div class="offer-pix">
+            ou <span class="offer-pix-price">R$47,00</span> à vista no Pix
+          </div>
+        </div>
+        <a href="https://pay.kiwify.com.br/8fkKVZg" class="offer-btn" target="_blank">
+          <span class="offer-btn-text">Quero Entrar Agora</span>
+          <span class="offer-btn-arrow">→</span>
+        </a>
+        <div class="offer-guarantee">
+          <span class="guarantee-icon">🛡️</span>
+          <p><strong>7 dias de garantia</strong></p>
+        </div>
+        <ul class="offer-includes">
+          <li>✓ Acesso vitalício à plataforma</li>
+          <li>✓ Todas as atualizações futuras</li>
+          <li>✓ Suporte prioritário</li>
+          <li>✓ Dashboard completo</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <img src="leo-mascot.png" alt="Léo Finanças" class="logo-img">
+            <span>Léo <span style="color:var(--gold)">Finanças</span></span>
+          </a>
+          <p>Seu agente financeiro inteligente. Análise, organização e otimização das suas finanças de forma automatizada.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Produto</h4>
+          <ul>
+            <li><a href="#features">Recursos</a></li>
+            <li><a href="#">Preços</a></li>
+            <li><a href="#">Segurança</a></li>
+            <li><a href="#">Integrações</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="#">Sobre Nós</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Carreiras</a></li>
+            <li><a href="#">Imprensa</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Suporte</h4>
+          <ul>
+            <li><a href="#">Central de Ajuda</a></li>
+            <li><a href="#">Contato</a></li>
+            <li><a href="#">Termos de Uso</a></li>
+            <li><a href="#">Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Léo Finanças. Todos os direitos reservados.</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon" aria-label="Instagram">📷</a>
+          <a href="#" class="social-icon" aria-label="LinkedIn">💼</a>
+          <a href="#" class="social-icon" aria-label="Twitter">🐦</a>
+          <a href="#" class="social-icon" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
